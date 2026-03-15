@@ -3,11 +3,10 @@ import { getPapers, deletePaper } from '../api/papers'
 import type { Paper } from '../types'
 import PaperCard from '../components/papers/PaperCard'
 import PaperForm from '../components/papers/PaperForm'
-import IdentityPicker from '../components/common/IdentityPicker'
 import { useReviewer } from '../hooks/useReviewer'
 
 export default function HomePage() {
-  const { reviewer, login } = useReviewer()
+  const { reviewer } = useReviewer()
   const [papers, setPapers] = useState<Paper[]>([])
   const [loading, setLoading] = useState(true)
   const [showAddPaper, setShowAddPaper] = useState(false)
@@ -24,8 +23,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {!reviewer && <IdentityPicker onConfirm={login} />}
-      <div className="max-w-4xl mx-auto px-4 py-8">
+<div className="max-w-4xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Paper Review</h1>

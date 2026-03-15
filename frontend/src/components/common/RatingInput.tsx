@@ -13,33 +13,44 @@ export default function RatingInput({
 }: Props) {
   const options = Array.from({ length: max - min + 1 }, (_, i) => min + i)
   return (
-    <div className="flex flex-wrap gap-2 items-center">
+    <div className="flex flex-col gap-2">
       {options.map(n => (
         <button
           key={n}
           type="button"
           onClick={() => onChange(n)}
-          className={`w-9 h-9 rounded-full border-2 text-sm font-semibold transition-colors ${
+          className={`flex items-start gap-3 rounded-lg border-2 px-4 py-3 text-left transition-colors ${
             value === n
-              ? 'bg-blue-600 border-blue-600 text-white'
-              : 'border-gray-300 text-gray-600 hover:border-blue-400'
+              ? 'bg-blue-50 border-blue-500 text-blue-900'
+              : 'border-gray-200 text-gray-700 hover:border-blue-300 hover:bg-gray-50'
           }`}
-          title={labels?.[n]}
         >
-          {n}
+          <span className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold mt-0.5 ${
+            value === n ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600'
+          }`}>
+            {n}
+          </span>
+          {labels?.[n] && (
+            <span className="text-sm leading-relaxed">{labels[n]}</span>
+          )}
         </button>
       ))}
       {allowNA && (
         <button
           type="button"
           onClick={() => onChange(value === naValue ? 0 : naValue)}
-          className={`px-3 h-9 rounded-full border-2 text-sm font-semibold transition-colors ${
+          className={`flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition-colors ${
             value === naValue
-              ? 'bg-gray-500 border-gray-500 text-white'
-              : 'border-gray-300 text-gray-600 hover:border-gray-400'
+              ? 'bg-gray-100 border-gray-500 text-gray-900'
+              : 'border-gray-200 text-gray-500 hover:border-gray-400 hover:bg-gray-50'
           }`}
         >
-          N/A
+          <span className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
+            value === naValue ? 'bg-gray-500 text-white' : 'bg-gray-100 text-gray-500'
+          }`}>
+            N/A
+          </span>
+          <span className="text-sm">Not applicable</span>
         </button>
       )}
     </div>

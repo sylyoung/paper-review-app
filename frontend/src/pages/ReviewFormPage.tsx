@@ -4,14 +4,13 @@ import { getPaper } from '../api/papers'
 import { getMyReview } from '../api/reviews'
 import type { Paper, Review } from '../types'
 import ReviewForm from '../components/reviews/ReviewForm'
-import IdentityPicker from '../components/common/IdentityPicker'
 import { useReviewer } from '../hooks/useReviewer'
 
 export default function ReviewFormPage() {
   const { id } = useParams<{ id: string }>()
   const paperId = Number(id)
   const navigate = useNavigate()
-  const { reviewer, login } = useReviewer()
+  const { reviewer } = useReviewer()
   const [paper, setPaper] = useState<Paper | null>(null)
   const [existingReview, setExistingReview] = useState<Review | undefined>()
   const [loading, setLoading] = useState(true)
@@ -29,7 +28,7 @@ export default function ReviewFormPage() {
       .finally(() => setLoading(false))
   }, [paperId, reviewer?.id])
 
-  if (!reviewer) return <IdentityPicker onConfirm={login} />
+  if (!reviewer) return <div className="p-8 text-gray-400">Loading identity...</div>
 
   return (
     <div className="min-h-screen bg-gray-50">

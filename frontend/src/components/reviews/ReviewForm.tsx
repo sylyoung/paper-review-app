@@ -100,34 +100,50 @@ export default function ReviewForm({ paperId, reviewerId, initial, onSubmitted }
 
       {/* 4. Correctness */}
       <div className="flex flex-col gap-2">
-        <label className="font-semibold text-gray-700">4. Correctness (1–4)</label>
+        <label className="font-semibold text-gray-700">4. Correctness</label>
         <RatingInput
           value={form.correctness || 0}
           onChange={v => { set('correctness', v); }}
           max={4}
-          labels={{ 1: 'Major errors', 2: 'Some errors', 3: 'Minor errors', 4: 'Correct' }}
+          labels={{
+            1: 'The main claims of the paper are incorrect or not at all supported by theory or empirical results.',
+            2: "Several of the paper's claims are incorrect or not well-supported.",
+            3: "Some of the paper's claims have minor issues. A few statements are not well-supported, or require small changes to be made correct.",
+            4: 'All of the claims and statements are well-supported and correct.',
+          }}
         />
       </div>
 
       {/* 5. Technical Novelty */}
       <div className="flex flex-col gap-2">
-        <label className="font-semibold text-gray-700">5. Technical Novelty & Significance (1–4)</label>
+        <label className="font-semibold text-gray-700">5. Technical Novelty & Significance</label>
         <RatingInput
           value={form.technical_novelty_and_significance || 0}
           onChange={v => set('technical_novelty_and_significance', v)}
           max={4}
-          labels={{ 1: 'Not novel', 2: 'Somewhat novel', 3: 'Novel', 4: 'Very novel' }}
+          labels={{
+            1: 'The contributions are neither significant nor novel.',
+            2: 'The contributions are only marginally significant or novel.',
+            3: 'The contributions are significant and somewhat new. Aspects of the contributions exist in prior work.',
+            4: 'The contributions are significant and do not exist in prior works.',
+          }}
         />
       </div>
 
       {/* 6. Empirical Novelty */}
       <div className="flex flex-col gap-2">
-        <label className="font-semibold text-gray-700">6. Empirical Novelty & Significance (1–4 or N/A)</label>
+        <label className="font-semibold text-gray-700">6. Empirical Novelty & Significance</label>
         <RatingInput
           value={form.empirical_novelty_and_significance || 0}
           onChange={v => set('empirical_novelty_and_significance', v)}
           max={4}
           allowNA
+          labels={{
+            1: 'The contributions are neither significant nor novel.',
+            2: 'The contributions are only marginally significant or novel.',
+            3: 'The contributions are significant and somewhat new. Aspects of the contributions exist in prior work.',
+            4: 'The contributions are significant and do not exist in prior works.',
+          }}
         />
       </div>
 
@@ -196,17 +212,17 @@ export default function ReviewForm({ paperId, reviewerId, initial, onSubmitted }
 
       {/* 10. Confidence */}
       <div className="flex flex-col gap-2">
-        <label className="font-semibold text-gray-700">10. Confidence (1–5)</label>
+        <label className="font-semibold text-gray-700">10. Confidence</label>
         <RatingInput
           value={form.confidence || 0}
           onChange={v => set('confidence', v)}
           max={5}
           labels={{
-            1: 'Not confident',
-            2: 'Somewhat confident',
-            3: 'Confident',
-            4: 'Very confident',
-            5: 'Expert',
+            1: 'You are unable to assess this paper and have alerted the ACs to seek an opinion from different reviewers.',
+            2: 'You are willing to defend your assessment, but it is quite likely that you did not understand the central parts of the submission or that you are unfamiliar with some pieces of related work. Math/other details were not carefully checked.',
+            3: 'You are fairly confident in your assessment. It is possible that you did not understand some parts of the submission or that you are unfamiliar with some pieces of related work. Math/other details were not carefully checked.',
+            4: 'You are confident in your assessment, but not absolutely certain. It is unlikely, but not impossible, that you did not understand some parts of the submission or that you are unfamiliar with some pieces of related work.',
+            5: 'You are absolutely certain about your assessment. You are very familiar with the related work and checked the math/other details carefully.',
           }}
         />
       </div>
