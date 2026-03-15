@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: paper-review-app
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////data/review_app.db
+      - key: ALLOW_ORIGINS
+        sync: false  # Set to your Render service URL in dashboard
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
